@@ -37,7 +37,7 @@ def test_example_3_query(db_path):
     g = build_graph(MockLLM(), MockLLM(), db_path)
     r = run(g, "Could you check the status of ticket 650932?")
     assert r["classification"] == "query"
-    assert r["response"] == "Your ticket #650932 is currently marked as: Resolved."
+    assert r["response"].startswith("Your ticket #650932 is currently marked as: Resolved.")
 
 
 def test_every_run_is_logged_with_trace(db_path):
@@ -82,4 +82,5 @@ def test_negative_strips_hallucinated_numbers(db_path):
 
 def test_support_agent_wrapper(db_path):
     agent = SupportAgent(use_mock=True, db_path=db_path)
-    assert agent.run("status of 412873?")["response"].endswith("In Progress.")
+    assert agent.run("status of 412873?")["response"].startswith(
+        "Your ticket #412873 is currently marked as: In Progress.")

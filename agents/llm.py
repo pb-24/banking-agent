@@ -77,6 +77,8 @@ class MockLLM:
                 content=f"Thank you for your kind words, {name}! We're delighted to assist you. "
                         "It's great to hear everything is sorted."
             )
+        if "STATUS_FOLLOWUP" in system:
+            return AIMessage(content="Thanks for your patience while our team looks after this for you.")
         if "EMPATHY_LINE" in system:
             return AIMessage(content="We're truly sorry for the trouble this has caused you.")
         return AIMessage(content="OK")
