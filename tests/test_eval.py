@@ -120,3 +120,13 @@ def test_status_check_allows_followup_but_not_changes(db_path):
                     "ticket_id": "650932", "error": None}
     assert all(c["passed"] for c in run_checks(case, with_followup, db_path))
     assert not all(c["passed"] for c in run_checks(case, wrong_status, db_path))
+
+
+def test_positive_may_echo_customers_ticket_but_not_invent_one(db_path):
+    case = {"message": "Ticket 209384 was handled perfectly, thanks!", "customer_name": "A",
+            "expected_label": "positive_feedback"}
+    prefix = "Thank you for your kind words, A! We're delighted to assist you."
+    echoed = {"response": f"{prefix} Glad ticket 209384 was sorted.", "error": None}
+    invented = {"response": f"{prefix} Your reference is 555123.", "error": None}
+    assert all(c["passed"] for c in run_checks(case, echoed, db_path))
+    assert not all(c["passed"] for c in run_checks(case, invented, db_path))

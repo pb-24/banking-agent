@@ -25,7 +25,9 @@ def _positive_checks(case: dict, result: dict) -> list[dict]:
     return [
         _check("positive_prefix", response.startswith(prefix), f"expected to start with: {prefix!r}"),
         _check("positive_length", words <= 60, f"{words} words (max 60)"),
-        _check("no_ticket_number", not SIX_DIGITS.search(response), "thank-you should not mention ticket numbers"),
+        _check("no_hallucinated_numbers",
+               not [n for n in SIX_DIGITS.findall(response) if n not in case["message"]],
+               "may echo the customer's own ticket number, but must not invent one"),
     ]
 
 
