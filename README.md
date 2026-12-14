@@ -26,12 +26,20 @@ START -> classify --(positive_feedback)--> positive_feedback_handler --\
 - **The ticket is created before the LLM call**, so an API failure never loses a complaint.
 
 ## Setup
+Use Python 3.12 (on macOS: `brew install python@3.12`).
+The `.venv312` environment can coexist with an older `.venv` for rollback.
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env        # add your OPENAI_API_KEY
-python -m db.seed --reset   # create data/support.db with 10 sample tickets
+python3.12 -m venv .venv312
+source .venv312/bin/activate   # Windows: .venv312\Scripts\activate
+python -m pip install -r requirements.txt
+test -f .env || cp .env.example .env   # add your OPENAI_API_KEY if needed
+python -m db.seed           # add sample tickets without deleting existing data
 ```
+For an existing checkout, keep your current `.env` and database. Activate
+`.venv312` in each new terminal; the old `.venv` is not modified.
+The current LangGraph/LangChain dependencies require a newer Python than 3.9
+and avoid the legacy serializer deprecation warning. The Homebrew Python 3.12
+interpreter uses OpenSSL rather than the system Python's LibreSSL.
 
 ## Run
 ```bash
@@ -40,6 +48,7 @@ python main.py --demo --show-trace     # plus per-agent prompts, outputs and lat
 python main.py                         # interactive chat
 python main.py --mock --demo           # offline, keyword-based mock LLM (no key needed)
 pytest -q                              # 24 tests, all run offline with the mock
+python -W error -m pytest -q            # verify no warnings are emitted
 ```
 
 ## Layout

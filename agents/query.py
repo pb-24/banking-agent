@@ -20,7 +20,8 @@ NOT_FOUND_TEMPLATE = (
     "Please double-check the number, or describe your issue and we'll open a new ticket."
 )
 MISSING_TEMPLATE = (
-    "We'd be happy to check on that for you. Could you share your 6-digit ticket number?"
+    "We'd be happy to check on that for you. Could you share your 6-digit ticket number? "
+    "If you don't have one yet, just describe the issue and we'll open a ticket for you."
 )
 
 

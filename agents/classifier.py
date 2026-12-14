@@ -25,6 +25,8 @@ Classify the customer's message into exactly one label:
 - query: the customer asks for information, most often the status of an existing support
   ticket (usually mentions a ticket number). A complaint that ALSO asks about an existing
   ticket number is a query, because the ticket already exists.
+- If the customer asks about a problem but gives NO ticket number (e.g. "Where is my
+  refund?"), classify as negative_feedback so a new ticket is opened for them.
 
 Examples:
 "Thanks for resolving my credit card issue." -> positive_feedback
