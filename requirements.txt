@@ -1,0 +1,9 @@
+langgraph>=0.2
+langchain-openai>=0.2
+langchain-core>=0.3
+pydantic>=2.6
+python-dotenv>=1.0
+pytest>=8.0
+# Phase 6 (UI) — add when you get there:
+# streamlit>=1.38
+# pandas>=2.0
