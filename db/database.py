@@ -109,6 +109,20 @@ def get_ticket(ticket_id: str, db_path: Optional[str] = None) -> Optional[dict]:
     return dict(row) if row else None
 
 
+def get_tickets_by_customer(customer_name: str, db_path: Optional[str] = None) -> list[dict]:
+    """All tickets for a customer (case-insensitive name match), newest first."""
+    with get_connection(db_path) as conn:
+        rows = conn.execute(
+            "SELECT * FROM support_tickets WHERE lower(trim(customer_name)) = lower(trim(?)) "
+            "ORDER BY created_at DESC, rowid DESC",
+            (customer_name,),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+OPEN_STATUSES = ("Open", "In Progress")
+
+
 def update_ticket_status(ticket_id: str, status: str, db_path: Optional[str] = None) -> bool:
     if status not in VALID_STATUSES:
         raise ValueError(f"Invalid status {status!r}; expected one of {VALID_STATUSES}")

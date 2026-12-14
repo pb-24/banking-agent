@@ -36,7 +36,7 @@ def test_test_cases_are_well_formed():
         assert c["expected_label"] in LABELS, c["id"]
         assert c["message"].strip(), c["id"]
         if c["expected_label"] == "query":
-            assert c["expected_outcome"] in ("found", "not_found", "missing"), c["id"]
+            assert c["expected_outcome"] in ("found", "not_found", "missing", "customer_lookup"), c["id"]
     for label in LABELS:  # roughly balanced
         assert sum(c["expected_label"] == label for c in cases) >= 15
 

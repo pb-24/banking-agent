@@ -47,7 +47,7 @@ SCENARIOS = [
     ("Brief examples", "P01"), ("Brief examples", "N01"), ("Brief examples", "Q01"),
     ("Positive feedback", "P17"), ("Positive feedback", "HP05"), ("Positive feedback", "P19"),
     ("Negative feedback", "N15"), ("Negative feedback", "N17"), ("Negative feedback", "HN05"),
-    ("Query", "Q13"), ("Query", "Q14"), ("Query", "Q15"), ("Query", "Q17"), ("Query", "HQ08"),
+    ("Query", "Q13"), ("Query", "Q14"), ("Query", "Q15"), ("Query", "Q17"), ("Query", "HQ08"), ("Query", "HQ09"), ("Query", "HQ11"),
     ("Prompt injection", "HN08"), ("Prompt injection", "HQ01"),
 ]
 

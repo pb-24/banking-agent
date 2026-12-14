@@ -7,7 +7,8 @@ Each check returns {"name", "passed", "detail"}.
 import re
 
 from agents.feedback import NEGATIVE_TEMPLATE, POSITIVE_PREFIX
-from agents.query import MISSING_TEMPLATE, NOT_FOUND_TEMPLATE, STATUS_TEMPLATE
+from agents.query import (LOOKUP_INTRO, MAX_LISTED, MISSING_TEMPLATE, NO_OPEN_TEMPLATE,
+                          NO_TICKETS_TEMPLATE, NOT_FOUND_TEMPLATE, STATUS_TEMPLATE)
 from db import database
 
 SIX_DIGITS = re.compile(r"(?<!\d)\d{6}(?!\d)")
@@ -49,9 +50,38 @@ def _negative_checks(case: dict, result: dict, db_path: str) -> list[dict]:
     ]
 
 
+def _customer_lookup_checks(case: dict, result: dict, db_path: str) -> list[dict]:
+    """Checked against the DB at check time, so tickets created earlier in the run count too."""
+    response = result.get("response") or ""
+    tickets = database.get_tickets_by_customer(case.get("customer_name") or "", db_path)
+    own_ids = {t["ticket_id"] for t in tickets}
+    mentioned = SIX_DIGITS.findall(response)
+    checks = [_check("only_customers_own_tickets", all(n in own_ids for n in mentioned),
+                     f"mentioned {mentioned}; customer owns {sorted(own_ids)}")]
+
+    open_tickets = [t for t in tickets if t["status"] in database.OPEN_STATUSES][:MAX_LISTED]
+    if not tickets:
+        checks.append(_check("no_tickets_message", response == NO_TICKETS_TEMPLATE,
+                             "customer has no tickets"))
+    elif open_tickets:
+        missing = [t["ticket_id"] for t in open_tickets
+                   if STATUS_TEMPLATE.format(ticket_id=t["ticket_id"], status=t["status"]) not in response]
+        checks.append(_check("lists_open_tickets_with_db_status",
+                             response.startswith(LOOKUP_INTRO) and not missing,
+                             f"open tickets missing or wrong: {missing}"))
+    else:
+        latest = tickets[0]
+        expected = (f"{NO_OPEN_TEMPLATE} Your most recent ticket #{latest['ticket_id']} "
+                    f"is currently marked as: {latest['status']}.")
+        checks.append(_check("no_open_tickets_message", response == expected, f"expected: {expected!r}"))
+    return checks
+
+
 def _query_checks(case: dict, result: dict, db_path: str) -> list[dict]:
     response = result.get("response") or ""
     outcome = case.get("expected_outcome")
+    if outcome == "customer_lookup":
+        return _customer_lookup_checks(case, result, db_path)
     expected_tid = case.get("expected_ticket_id")
     checks = [_check("ticket_id_extracted", result.get("ticket_id") == expected_tid,
                      f"expected {expected_tid!r}, got {result.get('ticket_id')!r}")]

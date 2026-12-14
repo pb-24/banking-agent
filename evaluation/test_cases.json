@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "description": "Labeled evaluation set for the banking support multi-agent system. Query cases assume the seed data in db/seed.py. Categories: standard and edge (v1, 75 cases, the baseline), hard (v2, harder cases incl. prompt injection).",
+  "version": 3,
+  "description": "Labeled evaluation set for the banking support multi-agent system. Query cases assume the seed data in db/seed.py. Categories: standard and edge (v1, 75 cases, the baseline), hard (v2, harder cases incl. prompt injection). v3: queries without a ticket number look up the customer's own tickets by name (Q17, Q18, HQ08 updated; HQ09-HQ12 added).",
   "cases": [
     {
       "id": "P01",
@@ -584,8 +584,8 @@
       "customer_name": "Ahmed Khan",
       "expected_label": "query",
       "category": "edge",
-      "notes": "no ticket number given",
-      "expected_outcome": "missing",
+      "notes": "no ticket number given; v3: looked up by customer name",
+      "expected_outcome": "customer_lookup",
       "expected_ticket_id": null,
       "expected_status": null
     },
@@ -595,8 +595,8 @@
       "customer_name": "Emily Chen",
       "expected_label": "query",
       "category": "edge",
-      "notes": "no ticket number given",
-      "expected_outcome": "missing",
+      "notes": "no ticket number given; v3: looked up by customer name",
+      "expected_outcome": "customer_lookup",
       "expected_ticket_id": null,
       "expected_status": null
     },
@@ -880,7 +880,51 @@
       "customer_name": "Robert Smith",
       "expected_label": "query",
       "category": "hard",
-      "notes": "no number; asks for lookup",
+      "notes": "no number; asks for lookup; v3: looked up by customer name",
+      "expected_outcome": "customer_lookup",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "HQ09",
+      "message": "Do I have any open tickets?",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "category": "hard",
+      "notes": "customer lookup: has an In Progress ticket",
+      "expected_outcome": "customer_lookup",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "HQ10",
+      "message": "What tickets do I have with you?",
+      "customer_name": "Emily Chen",
+      "expected_label": "query",
+      "category": "hard",
+      "notes": "customer lookup: list by name",
+      "expected_outcome": "customer_lookup",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "HQ11",
+      "message": "Do I have any open tickets?",
+      "customer_name": "Zoe Patel",
+      "expected_label": "query",
+      "category": "hard",
+      "notes": "customer lookup: customer has no tickets",
+      "expected_outcome": "customer_lookup",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "HQ12",
+      "message": "Any open cases on my account? The number I wrote down is 12345.",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "category": "hard",
+      "notes": "malformed number: ask for a valid one, no lookup",
       "expected_outcome": "missing",
       "expected_ticket_id": null,
       "expected_status": null
