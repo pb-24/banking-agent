@@ -47,6 +47,7 @@ class AgentState(TypedDict, total=False):
     trace: Annotated[list[dict[str, Any]], operator.add]
     error: Optional[str]
     started_at: float
+    log_id: Optional[int]
 
 
 def _trace(agent: str, t0: float, status: str, **data) -> dict:
@@ -132,10 +133,10 @@ def build_graph(classifier_llm, response_llm, db_path: Optional[str] = None):
             "trace": state.get("trace", []),
         }
         try:
-            database.log_interaction(entry, db_path=db_path)
+            log_id = database.log_interaction(entry, db_path=db_path)
         except Exception as e:  # logging must never break the user-facing reply
             return {"trace": [{"agent": "logger", "status": "failure", "error": str(e)}]}
-        return {"agent_path": ["logger"]}
+        return {"agent_path": ["logger"], "log_id": log_id}
 
     g = StateGraph(AgentState)
     g.add_node("classify", classify)
