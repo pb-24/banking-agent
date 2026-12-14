@@ -43,6 +43,8 @@ class _MockStructured:
         if name == "TicketExtraction":
             m = re.search(r"(?<!\d)\d{6}(?!\d)", text.replace(" ", ""))
             return self.schema(ticket_id=m.group(0) if m else None)
+        if name == "JudgeScore":
+            return self.schema(empathy=4, clarity=4, tone=4, relevance=4, rationale="mock judge")
         raise NotImplementedError(name)
 
 

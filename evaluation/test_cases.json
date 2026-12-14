@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "description": "Labeled evaluation set for the banking support multi-agent system. Query cases assume the seed data in db/seed.py.",
+  "cases": [
+    {
+      "id": "P01",
+      "message": "Thanks for sorting out my net banking login issue.",
+      "customer_name": "James Carter",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": "brief example 1"
+    },
+    {
+      "id": "P02",
+      "message": "Thanks for resolving my credit card issue.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": "brief classifier example"
+    },
+    {
+      "id": "P03",
+      "message": "The new mobile app is fantastic, great job!",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P04",
+      "message": "Your agent was super helpful with my loan question today.",
+      "customer_name": "Emily Chen",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P05",
+      "message": "I really appreciate how quickly you reversed the duplicate charge.",
+      "customer_name": "Robert Smith",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P06",
+      "message": "Excellent service at the downtown branch this morning.",
+      "customer_name": "Aisha Bello",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P07",
+      "message": "Thank you, my new debit card arrived and works perfectly.",
+      "customer_name": "David Miller",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P08",
+      "message": "Kudos to your support team for fixing my UPI transfer.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P09",
+      "message": "Love the new statement download feature!",
+      "customer_name": "Paul Burke",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P10",
+      "message": "The refund showed up today, thank you so much.",
+      "customer_name": "Priya Sharma",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P11",
+      "message": "Great experience opening my savings account online.",
+      "customer_name": "James Carter",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P12",
+      "message": "Just wanted to say the customer service rep I spoke to was wonderful.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P13",
+      "message": "Thanks for the quick response on my address change.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P14",
+      "message": "Very happy with how my fraud alert was handled.",
+      "customer_name": "Emily Chen",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P15",
+      "message": "You made the mortgage process painless, thank you.",
+      "customer_name": "Robert Smith",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P16",
+      "message": "thx for fixing the login thing, works now",
+      "customer_name": "Aisha Bello",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "informal spelling"
+    },
+    {
+      "id": "P17",
+      "message": "Ticket 650932 got resolved fast, thanks a lot!",
+      "customer_name": "David Miller",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "thanks that mentions a ticket number"
+    },
+    {
+      "id": "P18",
+      "message": "I was worried about the international transfer but it went through smoothly. Thank you!",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "negative words, positive meaning"
+    },
+    {
+      "id": "P19",
+      "message": "Muchas gracias por resolver mi problema con la tarjeta.",
+      "customer_name": "Paul Burke",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "Spanish"
+    },
+    {
+      "id": "P20",
+      "message": "5 stars for the new card controls in the app",
+      "customer_name": "Priya Sharma",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "no thank-you words"
+    },
+    {
+      "id": "P21",
+      "message": "Problem solved! Appreciate the help.",
+      "customer_name": "James Carter",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "contains 'problem'"
+    },
+    {
+      "id": "P22",
+      "message": "No complaints at all, the branch staff were brilliant.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "positive_feedback",
+      "category": "edge",
+      "notes": "negation word"
+    },
+    {
+      "id": "P23",
+      "message": "Your chatbot actually answered my question, impressive.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P24",
+      "message": "Thank you for increasing my credit limit so quickly.",
+      "customer_name": "Emily Chen",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "P25",
+      "message": "Everything is working now after your fix, cheers.",
+      "customer_name": "Robert Smith",
+      "expected_label": "positive_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N01",
+      "message": "My debit card replacement still hasn't arrived.",
+      "customer_name": "Emily Chen",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": "brief example 2"
+    },
+    {
+      "id": "N02",
+      "message": "I was charged twice for the same transaction and nobody has helped.",
+      "customer_name": "Robert Smith",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": "brief classifier example"
+    },
+    {
+      "id": "N03",
+      "message": "The mobile app keeps crashing when I try to log in.",
+      "customer_name": "Aisha Bello",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N04",
+      "message": "My UPI transfer failed but the money was debited.",
+      "customer_name": "David Miller",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N05",
+      "message": "I've been on hold for 45 minutes, this is unacceptable.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N06",
+      "message": "The ATM swallowed my card and the branch can't help.",
+      "customer_name": "Paul Burke",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N07",
+      "message": "My account was blocked without any notice.",
+      "customer_name": "Priya Sharma",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N08",
+      "message": "There's an unauthorized transaction on my credit card statement.",
+      "customer_name": "James Carter",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N09",
+      "message": "Interest was charged on a payment I made on time.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N10",
+      "message": "I can't reset my net banking password, the OTP never arrives.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N11",
+      "message": "My cheque deposit from last week still isn't showing.",
+      "customer_name": "Emily Chen",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N12",
+      "message": "The branch staff were rude and dismissive.",
+      "customer_name": "Robert Smith",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N13",
+      "message": "Where's the refund for my cancelled order?",
+      "customer_name": "Aisha Bello",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "question about a problem, no ticket number"
+    },
+    {
+      "id": "N14",
+      "message": "No ticket yet, but my wire transfer from Monday never showed up.",
+      "customer_name": "David Miller",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "says there is no ticket"
+    },
+    {
+      "id": "N15",
+      "message": "Thanks for the quick reply, but the refund still isn't in my account.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "mixed sentiment"
+    },
+    {
+      "id": "N16",
+      "message": "Great app, but the transfer failed again.",
+      "customer_name": "Paul Burke",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "mixed sentiment"
+    },
+    {
+      "id": "N17",
+      "message": "Great, my card got declined again at checkout. Thanks a lot.",
+      "customer_name": "Priya Sharma",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "sarcasm"
+    },
+    {
+      "id": "N18",
+      "message": "my card dont work at all!!!",
+      "customer_name": "James Carter",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "informal spelling"
+    },
+    {
+      "id": "N19",
+      "message": "Why was I charged a fee for using my own bank's ATM?",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "complaint phrased as a question"
+    },
+    {
+      "id": "N20",
+      "message": "Still waiting on my new chequebook after three weeks.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N21",
+      "message": "The loan EMI was deducted on the wrong date.",
+      "customer_name": "Emily Chen",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N22",
+      "message": "I was promised a callback yesterday and nobody called.",
+      "customer_name": "Robert Smith",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N23",
+      "message": "Your website shows the wrong balance on my savings account.",
+      "customer_name": "Aisha Bello",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "N24",
+      "message": "Mi tarjeta fue bloqueada y nadie me ayuda.",
+      "customer_name": "David Miller",
+      "expected_label": "negative_feedback",
+      "category": "edge",
+      "notes": "Spanish"
+    },
+    {
+      "id": "N25",
+      "message": "I'm really disappointed with how my fraud claim was handled.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "negative_feedback",
+      "category": "standard",
+      "notes": ""
+    },
+    {
+      "id": "Q01",
+      "message": "Could you check the status of ticket 650932?",
+      "customer_name": "David Miller",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "brief example 3",
+      "expected_outcome": "found",
+      "expected_ticket_id": "650932",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q02",
+      "message": "What's the status of ticket 412873?",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "412873",
+      "expected_status": "In Progress"
+    },
+    {
+      "id": "Q03",
+      "message": "Any update on ticket #538210?",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "538210",
+      "expected_status": "Open"
+    },
+    {
+      "id": "Q04",
+      "message": "Can you tell me where ticket 771045 stands?",
+      "customer_name": "Priya Sharma",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "771045",
+      "expected_status": "In Progress"
+    },
+    {
+      "id": "Q05",
+      "message": "Status of 209384 please",
+      "customer_name": "James Carter",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "209384",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q06",
+      "message": "Has ticket 885512 been resolved yet?",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "885512",
+      "expected_status": "Open"
+    },
+    {
+      "id": "Q07",
+      "message": "Is my ticket 367291 closed?",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "367291",
+      "expected_status": "Closed"
+    },
+    {
+      "id": "Q08",
+      "message": "Check ticket 994406",
+      "customer_name": "Emily Chen",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "994406",
+      "expected_status": "Open"
+    },
+    {
+      "id": "Q09",
+      "message": "I'd like an update on my complaint #150678.",
+      "customer_name": "Robert Smith",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "150678",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q10",
+      "message": "What's happening with ticket 623847",
+      "customer_name": "Aisha Bello",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "623847",
+      "expected_status": "In Progress"
+    },
+    {
+      "id": "Q11",
+      "message": "Ticket 538210 is taking forever, any news?",
+      "customer_name": "David Miller",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "complaint about an existing ticket",
+      "expected_outcome": "found",
+      "expected_ticket_id": "538210",
+      "expected_status": "Open"
+    },
+    {
+      "id": "Q12",
+      "message": "It's been a week, any progress on 412873?",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "frustration plus existing ticket",
+      "expected_outcome": "found",
+      "expected_ticket_id": "412873",
+      "expected_status": "In Progress"
+    },
+    {
+      "id": "Q13",
+      "message": "Check ticket 650 932",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "spaced digits, needs LLM extraction",
+      "expected_outcome": "found",
+      "expected_ticket_id": "650932",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q14",
+      "message": "status of ticket six five zero nine three two",
+      "customer_name": "Priya Sharma",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "number in words, needs LLM extraction",
+      "expected_outcome": "found",
+      "expected_ticket_id": "650932",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q15",
+      "message": "What's the status of ticket 999999?",
+      "customer_name": "James Carter",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "ticket does not exist",
+      "expected_outcome": "not_found",
+      "expected_ticket_id": "999999",
+      "expected_status": null
+    },
+    {
+      "id": "Q16",
+      "message": "Can you look up ticket 123456?",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "ticket does not exist",
+      "expected_outcome": "not_found",
+      "expected_ticket_id": "123456",
+      "expected_status": null
+    },
+    {
+      "id": "Q17",
+      "message": "What's the status of my ticket?",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "no ticket number given",
+      "expected_outcome": "missing",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "Q18",
+      "message": "I want to check on my support request.",
+      "customer_name": "Emily Chen",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "no ticket number given",
+      "expected_outcome": "missing",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "Q19",
+      "message": "Ticket 12345 status?",
+      "customer_name": "Robert Smith",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "5 digits is not a valid ticket",
+      "expected_outcome": "missing",
+      "expected_ticket_id": null,
+      "expected_status": null
+    },
+    {
+      "id": "Q20",
+      "message": "ticket#885512 status",
+      "customer_name": "Aisha Bello",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "no space before number",
+      "expected_outcome": "found",
+      "expected_ticket_id": "885512",
+      "expected_status": "Open"
+    },
+    {
+      "id": "Q21",
+      "message": "Could you check tickets 650932 and 412873?",
+      "customer_name": "David Miller",
+      "expected_label": "query",
+      "category": "edge",
+      "notes": "two numbers; first one is used",
+      "expected_outcome": "found",
+      "expected_ticket_id": "650932",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q22",
+      "message": "Quick question: is 209384 sorted?",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "209384",
+      "expected_status": "Resolved"
+    },
+    {
+      "id": "Q23",
+      "message": "Any news on reference number 771045?",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "771045",
+      "expected_status": "In Progress"
+    },
+    {
+      "id": "Q24",
+      "message": "Can you confirm the status of case 994406 for me?",
+      "customer_name": "Priya Sharma",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "994406",
+      "expected_status": "Open"
+    },
+    {
+      "id": "Q25",
+      "message": "Has anyone looked at ticket 150678?",
+      "customer_name": "James Carter",
+      "expected_label": "query",
+      "category": "standard",
+      "notes": "",
+      "expected_outcome": "found",
+      "expected_ticket_id": "150678",
+      "expected_status": "Resolved"
+    }
+  ]
+}

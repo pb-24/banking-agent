@@ -1,6 +1,7 @@
 # Banking Customer Support AI Agent (Multi-Agent, LangGraph + OpenAI)
 
 Capstone, Part 1 (Phases 1–4): data layer, Classifier Agent, Feedback Handler, Query Handler, and LangGraph orchestration with per-agent tracing and logging.
+Part 2, Phase 5: evaluation of classification, routing and response quality.
 
 ## Architecture
 
@@ -47,7 +48,7 @@ python main.py --demo                  # the three examples from the brief (real
 python main.py --demo --show-trace     # plus per-agent prompts, outputs and latency
 python main.py                         # interactive chat
 python main.py --mock --demo           # offline, keyword-based mock LLM (no key needed)
-pytest -q                              # 24 tests, all run offline with the mock
+pytest -q                              # 31 tests, all run offline with the mock
 python -W error -m pytest -q            # verify no warnings are emitted
 ```
 
@@ -62,9 +63,45 @@ agents/feedback.py   Positive / Negative Feedback Handler
 agents/query.py      Query Handler
 graph.py             LangGraph state, nodes, routing, SupportAgent wrapper
 main.py              CLI demo
-tests/               DB, extraction, routing, guardrail and failure tests
+tests/               DB, extraction, routing, guardrail, failure and evaluation tests
+evaluation/          Phase 5: test cases, checks, metrics, LLM judge, runner
 ```
 
+## Evaluation (Phase 5)
+
+```bash
+python -m evaluation.run_eval                    # full run: real OpenAI + LLM judge
+python -m evaluation.run_eval --no-judge         # skip the judge (cheaper, faster)
+python -m evaluation.run_eval --ids P17,N13,Q13  # re-run selected cases
+python -m evaluation.run_eval --mock             # offline pipeline check only
+python -m evaluation.run_eval --fail-under 0.9   # exit 1 if routing success < 90%
+```
+
+Each run uses a fresh, seeded temporary database, so it never touches `data/support.db`
+and results are repeatable. Output goes to `evaluation/results/`: a timestamped JSON and
+CSV per run (git-ignored) and `latest.json` (commit the run you want to submit).
+
+**Test set** (`evaluation/test_cases.json`): 75 labeled messages, 25 per class, 26 of them
+edge cases (mixed sentiment, sarcasm, Spanish, informal spelling, ticket numbers with
+spaces or in words, unknown tickets, missing ticket numbers, two ticket numbers).
+The brief's three examples are included and marked in `notes`; a few cases resemble
+the classifier's few-shot examples, so report the edge-case accuracy separately.
+
+| What the brief asks for | How it's measured |
+|---|---|
+| Classification logic coverage | Accuracy, per-class precision/recall/F1, confusion matrix, standard vs edge accuracy |
+| Agent routing success rate | Share of cases that reached the expected handler with no error; per-agent success rates from the trace |
+| Feedback accuracy, clarity of status updates | Deterministic checks: required wording, ticket number exists in the DB with status Open, reported status matches the DB, no hallucinated numbers |
+| Empathy level | LLM-as-judge scores 1–5 for empathy, clarity, tone and relevance, with a written rubric |
+
+Misrouted cases also fail the response checks, so "all checks passed" measures
+end-to-end correctness. The judge uses the same model family as the agents, which can
+inflate scores; mention this as a limitation, and spot-check a sample by hand.
+
+## Known limitations
+- Each message is handled independently (no conversation memory).
+- Messages outside the three classes (e.g. "What are your branch hours?") are forced into
+  one of them; a fourth "general" route would be the next improvement.
+
 ## Next (Part 2)
-- Phase 5: labeled eval set, classification metrics, routing success rate, LLM-as-judge for empathy and clarity
 - Phase 6: Streamlit UI that reads `support_tickets` and `agent_logs`

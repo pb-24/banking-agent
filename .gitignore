@@ -228,3 +228,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Evaluation runs: keep latest.json, ignore timestamped history
+evaluation/results/eval_*
