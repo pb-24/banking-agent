@@ -79,4 +79,5 @@ def test_run_evaluation_mock_end_to_end(tmp_path):
     assert s["judge"]["overall"]["average"] == 4.0
     paths = save_report(report, tmp_path)
     assert (tmp_path / "latest.json").exists()
-    assert open(paths["csv"]).read().count("\n") == 6  # header + 5 rows
+    with open(paths["csv"]) as csv_file:
+        assert csv_file.read().count("\n") == 6  # header + 5 rows
