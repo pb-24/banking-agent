@@ -27,6 +27,8 @@ Classify the customer's message into exactly one label:
   ticket number is a query, because the ticket already exists.
 - If the customer asks about a problem but gives NO ticket number (e.g. "Where is my
   refund?"), classify as negative_feedback so a new ticket is opened for them.
+- Thanks or praise that mentions a ticket number but asks nothing and reports no problem
+  is positive_feedback.
 
 Examples:
 "Thanks for resolving my credit card issue." -> positive_feedback
@@ -37,6 +39,8 @@ Examples:
 "Could you check the status of ticket 650932?" -> query
 "Any update on my complaint #412873? It's been a week." -> query
 "What's happening with ticket 538210" -> query
+"Where is my refund?" -> negative_feedback
+"I don't have a ticket number, my transfer never arrived." -> negative_feedback
 
 Return the label, a confidence from 0 to 1, and one short sentence of reasoning."""
 

@@ -1,0 +1,4592 @@
+{
+  "run": {
+    "timestamp": "2026-12-14T22:25:26+00:00",
+    "model": "gpt-4o-mini",
+    "judge": "gpt-4o-mini",
+    "cases_file": "evaluation/test_cases.json"
+  },
+  "summary": {
+    "cases": 75,
+    "classification": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "positive_feedback": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "negative_feedback": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "query": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        }
+      },
+      "confusion_matrix": {
+        "positive_feedback": {
+          "positive_feedback": 25,
+          "negative_feedback": 0,
+          "query": 0,
+          "error": 0
+        },
+        "negative_feedback": {
+          "positive_feedback": 0,
+          "negative_feedback": 25,
+          "query": 0,
+          "error": 0
+        },
+        "query": {
+          "positive_feedback": 0,
+          "negative_feedback": 0,
+          "query": 25,
+          "error": 0
+        }
+      }
+    },
+    "routing_success_rate": 1.0,
+    "response_checks": {
+      "all_checks_pass_rate": 1.0,
+      "by_check": {
+        "asks_for_ticket_number": {
+          "pass_rate": 1.0,
+          "runs": 3
+        },
+        "negative_template": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "no_error": {
+          "pass_rate": 1.0,
+          "runs": 75
+        },
+        "no_hallucinated_numbers": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "no_ticket_number": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "not_found_message": {
+          "pass_rate": 1.0,
+          "runs": 2
+        },
+        "positive_length": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "positive_prefix": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "seed_status_as_labeled": {
+          "pass_rate": 1.0,
+          "runs": 20
+        },
+        "status_matches_db": {
+          "pass_rate": 1.0,
+          "runs": 20
+        },
+        "ticket_id_extracted": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "ticket_id_format": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "ticket_in_db": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "ticket_status_open": {
+          "pass_rate": 1.0,
+          "runs": 25
+        },
+        "ticket_stores_message": {
+          "pass_rate": 1.0,
+          "runs": 25
+        }
+      }
+    },
+    "agent_success_rates": {
+      "classifier": {
+        "success_rate": 1.0,
+        "runs": 75
+      },
+      "negative_feedback_handler": {
+        "success_rate": 1.0,
+        "runs": 25
+      },
+      "positive_feedback_handler": {
+        "success_rate": 1.0,
+        "runs": 25
+      },
+      "query_handler": {
+        "success_rate": 1.0,
+        "runs": 25
+      }
+    },
+    "by_category": {
+      "edge": {
+        "cases": 26,
+        "accuracy": 1.0,
+        "routing_success_rate": 1.0
+      },
+      "standard": {
+        "cases": 49,
+        "accuracy": 1.0,
+        "routing_success_rate": 1.0
+      }
+    },
+    "judge": {
+      "cases_judged": 75,
+      "overall": {
+        "empathy": 3.68,
+        "clarity": 4.23,
+        "tone": 4.4,
+        "relevance": 4.72,
+        "average": 4.26
+      },
+      "by_label": {
+        "positive_feedback": {
+          "empathy": 3.24,
+          "clarity": 3.72,
+          "tone": 4.4,
+          "relevance": 4.36,
+          "average": 3.93
+        },
+        "negative_feedback": {
+          "empathy": 4.84,
+          "clarity": 4.92,
+          "tone": 4.84,
+          "relevance": 5.0,
+          "average": 4.9
+        },
+        "query": {
+          "empathy": 2.96,
+          "clarity": 4.04,
+          "tone": 3.96,
+          "relevance": 4.8,
+          "average": 3.94
+        }
+      }
+    },
+    "latency_ms": {
+      "p50": 1764.7,
+      "p95": 2274.3
+    },
+    "misclassified": [],
+    "failed_checks": []
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "category": "standard",
+      "message": "Thanks for sorting out my net banking login issue.",
+      "customer_name": "James Carter",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, James Carter! We're delighted to assist you. We're glad we could help resolve your net banking login issue promptly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, James Carter! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "25 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's gratitude but lacks a deeper acknowledgment of their specific feelings or situation, which is why it scores a 3 for empathy. Clarity is good as it confirms the resolution of the issue, but it could provide more detail about what was done. The tone is warm and professional, but it feels slightly generic. The relevance is somewhat addressed, but it could be more tailored to the customer's specific feedback.",
+        "average": 3.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 3140.1,
+      "notes": "brief example 1"
+    },
+    {
+      "id": "P02",
+      "category": "standard",
+      "message": "Thanks for resolving my credit card issue.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Maria Gonzalez! We're delighted to assist you. We're glad we could help resolve your credit card issue promptly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Maria Gonzalez! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "24 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's gratitude and expresses delight in helping, which shows empathy. It clearly states that the issue was resolved, providing clarity. The tone is warm and professional, appropriate for a bank. The reply is directly relevant to the customer's positive feedback.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2351.8,
+      "notes": "brief classifier example"
+    },
+    {
+      "id": "P03",
+      "category": "standard",
+      "message": "The new mobile app is fantastic, great job!",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Ahmed Khan! We're delighted to assist you. We're thrilled to hear that you find our new mobile app fantastic.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Ahmed Khan! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "25 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a personal touch that would enhance empathy. It is clear and provides a warm, professional tone appropriate for a bank. The relevance is high as it directly addresses the customer's praise.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1979.9,
+      "notes": ""
+    },
+    {
+      "id": "P04",
+      "category": "standard",
+      "message": "Your agent was super helpful with my loan question today.",
+      "customer_name": "Emily Chen",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Emily Chen! We're delighted to assist you. It's great to hear that our agent was able to help you with your loan question.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Emily Chen! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "29 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a deeper connection to the specific situation or feelings expressed. It is polite and warm, but could provide more clarity on any next steps or further assistance. The tone is professional, but the relevance is somewhat generic, as it doesn't delve into specifics about the loan question.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2915.9,
+      "notes": ""
+    },
+    {
+      "id": "P05",
+      "category": "standard",
+      "message": "I really appreciate how quickly you reversed the duplicate charge.",
+      "customer_name": "Robert Smith",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Robert Smith! We're delighted to assist you. We're glad we could resolve the duplicate charge promptly for you.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Robert Smith! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "24 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's appreciation but lacks a deeper acknowledgment of their specific feelings. It is clear and provides a positive tone, but it could be more personalized. The relevance is somewhat addressed, but it doesn't fully engage with the customer's feedback.",
+        "average": 3.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2228.2,
+      "notes": ""
+    },
+    {
+      "id": "P06",
+      "category": "standard",
+      "message": "Excellent service at the downtown branch this morning.",
+      "customer_name": "Aisha Bello",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Aisha Bello! We're delighted to assist you. It's wonderful to hear that you had an excellent experience at our downtown branch this morning.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Aisha Bello! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "29 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a deeper personal touch that would enhance empathy. Clarity is good as it confirms the customer's experience, but it could include a next step or invitation for further engagement. The tone is warm and professional, and the reply is directly relevant to the customer's message.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2091.8,
+      "notes": ""
+    },
+    {
+      "id": "P07",
+      "category": "standard",
+      "message": "Thank you, my new debit card arrived and works perfectly.",
+      "customer_name": "David Miller",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, David Miller! We're delighted to assist you. It's great to hear that your new debit card is working perfectly for you.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, David Miller! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "27 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a deeper personal touch that would enhance empathy. Clarity is good as it confirms the card is working, but it doesn't provide any next steps or additional information. The tone is warm and professional, fitting for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1976.1,
+      "notes": ""
+    },
+    {
+      "id": "P08",
+      "category": "standard",
+      "message": "Kudos to your support team for fixing my UPI transfer.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Sofia Rossi! We're delighted to assist you. We're glad to hear that our support team was able to resolve your UPI transfer issue promptly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Sofia Rossi! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "30 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a deeper connection to the specific situation. It is polite and professional, but the clarity about what happens next or any further assistance is vague. The tone is warm and appropriate, but the relevance could be improved by addressing any potential follow-up or additional support.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1854.7,
+      "notes": ""
+    },
+    {
+      "id": "P09",
+      "category": "standard",
+      "message": "Love the new statement download feature!",
+      "customer_name": "Paul Burke",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Paul Burke! We're delighted to assist you. We're thrilled that you love the new statement download feature and hope it continues to enhance your banking experience.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Paul Burke! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "32 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks specific engagement with the customer's feelings. It is clear and polite, but the next steps or further engagement are not mentioned. The tone is warm and professional, but the relevance is somewhat generic as it doesn't delve deeper into the customer's experience.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1510.6,
+      "notes": ""
+    },
+    {
+      "id": "P10",
+      "category": "standard",
+      "message": "The refund showed up today, thank you so much.",
+      "customer_name": "Priya Sharma",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Priya Sharma! We're delighted to assist you. We're glad to hear that your refund has arrived.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Priya Sharma! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "22 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback and expresses gratitude, showing empathy. It clearly confirms the refund's arrival, providing clarity. The tone is warm and professional, appropriate for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1739.4,
+      "notes": ""
+    },
+    {
+      "id": "P11",
+      "category": "standard",
+      "message": "Great experience opening my savings account online.",
+      "customer_name": "James Carter",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, James Carter! We're delighted to assist you. It's wonderful to hear that you had a great experience opening your savings account online.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, James Carter! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "28 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks specific empathy towards the customer's feelings. It is clear and relevant but could provide more detail about what happens next or how the bank can assist further. The tone is warm and professional, but slightly generic.",
+        "average": 3.75
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2012.5,
+      "notes": ""
+    },
+    {
+      "id": "P12",
+      "category": "standard",
+      "message": "Just wanted to say the customer service rep I spoke to was wonderful.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Maria Gonzalez! We're delighted to assist you. It's great to hear that our customer service representative made a positive impact during your interaction.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Maria Gonzalez! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "29 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a personal touch that would enhance empathy. It is clear and expresses gratitude, but it could provide more specific details about the interaction or next steps. The tone is warm and professional, fitting for a bank, and it partially addresses the customer's message.",
+        "average": 3.75
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1716.5,
+      "notes": ""
+    },
+    {
+      "id": "P13",
+      "category": "standard",
+      "message": "Thanks for the quick response on my address change.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Ahmed Khan! We're delighted to assist you. We're glad we could help with your address change promptly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Ahmed Khan! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "23 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a deeper acknowledgment of the customer's feelings. It is clear and provides a sense of satisfaction regarding the address change, but it could be more personalized. The tone is warm and professional, and the reply is directly relevant to the customer's message.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1725.5,
+      "notes": ""
+    },
+    {
+      "id": "P14",
+      "category": "standard",
+      "message": "Very happy with how my fraud alert was handled.",
+      "customer_name": "Emily Chen",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Emily Chen! We're delighted to assist you. It's great to hear that you were satisfied with the handling of your fraud alert. Your security is our top priority.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Emily Chen! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "34 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks specific acknowledgment of the customer's feelings or situation. It is polite and professional, but the clarity about what happens next or any further steps is vague. The tone is warm and appropriate for a bank, but the relevance is only partly addressed as it does not delve deeper into the customer's experience.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2169.8,
+      "notes": ""
+    },
+    {
+      "id": "P15",
+      "category": "standard",
+      "message": "You made the mortgage process painless, thank you.",
+      "customer_name": "Robert Smith",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Robert Smith! We're delighted to assist you. It's wonderful to hear that we could make the mortgage process easy for you.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Robert Smith! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "27 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a personal touch that would enhance empathy. Clarity is acceptable but could be improved by providing more specific information about the next steps or follow-up. The tone is warm and professional, but slightly generic. The reply is relevant as it directly addresses the customer's message.",
+        "average": 3.75
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2065.7,
+      "notes": ""
+    },
+    {
+      "id": "P16",
+      "category": "edge",
+      "message": "thx for fixing the login thing, works now",
+      "customer_name": "Aisha Bello",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Aisha Bello! We're delighted to assist you. We're glad to hear that your login issue has been resolved successfully.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Aisha Bello! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "25 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a personal touch that would enhance empathy. Clarity is good as it confirms the resolution of the issue, but it could specify any next steps if applicable. The tone is warm and professional, and the reply is directly relevant to the customer's message.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1813.0,
+      "notes": "informal spelling"
+    },
+    {
+      "id": "P17",
+      "category": "edge",
+      "message": "Ticket 650932 got resolved fast, thanks a lot!",
+      "customer_name": "David Miller",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, David Miller! We're delighted to assist you. We're glad to hear that your ticket was resolved quickly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, David Miller! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "23 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback and expresses gratitude, showing empathy. It clearly states that the ticket was resolved quickly, which adds clarity. The tone is warm and professional, appropriate for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1716.9,
+      "notes": "thanks that mentions a ticket number"
+    },
+    {
+      "id": "P18",
+      "category": "edge",
+      "message": "I was worried about the international transfer but it went through smoothly. Thank you!",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Sofia Rossi! We're delighted to assist you. We're thrilled to hear that your international transfer went through smoothly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Sofia Rossi! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "24 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback and expresses delight, which shows empathy. It is clear and straightforward, confirming the successful transfer without ambiguity. The tone is warm and professional, appropriate for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2192.8,
+      "notes": "negative words, positive meaning"
+    },
+    {
+      "id": "P19",
+      "category": "edge",
+      "message": "Muchas gracias por resolver mi problema con la tarjeta.",
+      "customer_name": "Paul Burke",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Paul Burke! We're delighted to assist you. We're glad we could help resolve your issue with the card.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Paul Burke! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "24 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's gratitude but lacks a personal touch that would enhance empathy. Clarity is good as it confirms the resolution of the issue, but it could specify any next steps if applicable. The tone is warm and professional, fitting for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1777.2,
+      "notes": "Spanish"
+    },
+    {
+      "id": "P20",
+      "category": "edge",
+      "message": "5 stars for the new card controls in the app",
+      "customer_name": "Priya Sharma",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Priya Sharma! We're delighted to assist you. We're glad to hear that you're enjoying the new card controls in the app.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Priya Sharma! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "27 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a personal touch that would enhance empathy. Clarity is somewhat vague as it doesn't provide any specific next steps or additional information. The tone is warm and professional, but could be slightly more engaging. The reply is relevant as it directly addresses the customer's praise.",
+        "average": 3.75
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 2095.8,
+      "notes": "no thank-you words"
+    },
+    {
+      "id": "P21",
+      "category": "edge",
+      "message": "Problem solved! Appreciate the help.",
+      "customer_name": "James Carter",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, James Carter! We're delighted to assist you. We're glad to hear your problem has been resolved.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, James Carter! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "22 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback and expresses appreciation, which shows empathy. It clearly states that the customer's problem has been resolved, providing clarity. The tone is professional and warm, appropriate for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1908.3,
+      "notes": "contains 'problem'"
+    },
+    {
+      "id": "P22",
+      "category": "edge",
+      "message": "No complaints at all, the branch staff were brilliant.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Maria Gonzalez! We're delighted to assist you. It's wonderful to hear that our branch staff provided you with excellent service.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Maria Gonzalez! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "26 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback and expresses gratitude, which shows empathy. It is clear and straightforward, confirming the customer's experience. The tone is warm and professional, appropriate for a bank. The reply is directly relevant to the customer's message.",
+        "average": 4.75
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1840.0,
+      "notes": "negation word"
+    },
+    {
+      "id": "P23",
+      "category": "standard",
+      "message": "Your chatbot actually answered my question, impressive.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Ahmed Khan! We're delighted to assist you. It's great to hear that our chatbot was able to provide you with the information you needed.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Ahmed Khan! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "30 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a personal touch that would enhance empathy. Clarity is acceptable but does not provide specific next steps or additional information. The tone is warm and professional, but the relevance is somewhat generic, as it doesn't delve deeper into the customer's experience.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1753.4,
+      "notes": ""
+    },
+    {
+      "id": "P24",
+      "category": "standard",
+      "message": "Thank you for increasing my credit limit so quickly.",
+      "customer_name": "Emily Chen",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Emily Chen! We're delighted to assist you. We're glad we could help with your credit limit increase promptly.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Emily Chen! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "24 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's gratitude but lacks a deeper acknowledgment of the customer's feelings. It is clear and provides a positive affirmation of the service provided. The tone is warm and professional, and the reply is directly relevant to the customer's message.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1919.9,
+      "notes": ""
+    },
+    {
+      "id": "P25",
+      "category": "standard",
+      "message": "Everything is working now after your fix, cheers.",
+      "customer_name": "Robert Smith",
+      "expected_label": "positive_feedback",
+      "predicted_label": "positive_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "positive_feedback_handler",
+      "actual_route": "positive_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Thank you for your kind words, Robert Smith! We're delighted to assist you. It's great to hear that everything is working smoothly after our fix.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "positive_prefix",
+          "passed": true,
+          "detail": "expected to start with: \"Thank you for your kind words, Robert Smith! We're delighted to assist you.\""
+        },
+        {
+          "name": "positive_length",
+          "passed": true,
+          "detail": "25 words (max 60)"
+        },
+        {
+          "name": "no_ticket_number",
+          "passed": true,
+          "detail": "thank-you should not mention ticket numbers"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's positive feedback but lacks a deeper acknowledgment of the customer's feelings or situation, hence a score of 3 for empathy. Clarity is good as it confirms the issue is resolved, but it could include a next step or further assistance. The tone is warm and professional, and the reply is directly relevant to the customer's message.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "positive_feedback_handler": "success"
+      },
+      "latency_ms": 1672.0,
+      "notes": ""
+    },
+    {
+      "id": "N01",
+      "category": "standard",
+      "message": "My debit card replacement still hasn't arrived.",
+      "customer_name": "Emily Chen",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to wait for your debit card replacement to arrive. We apologize for the inconvenience. A new ticket #240473 has been generated, and our team will follow up shortly.",
+      "ticket_id": "240473",
+      "db_action": "INSERT support_tickets ticket_id=240473 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='240473'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's concern about the debit card replacement.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1781.4,
+      "notes": "brief example 2"
+    },
+    {
+      "id": "N02",
+      "category": "standard",
+      "message": "I was charged twice for the same transaction and nobody has helped.",
+      "customer_name": "Robert Smith",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to deal with being charged twice for the same transaction without receiving assistance. We apologize for the inconvenience. A new ticket #709846 has been generated, and our team will follow up shortly.",
+      "ticket_id": "709846",
+      "db_action": "INSERT support_tickets ticket_id=709846 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='709846'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's issue of being charged twice.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1862.5,
+      "notes": "brief classifier example"
+    },
+    {
+      "id": "N03",
+      "category": "standard",
+      "message": "The mobile app keeps crashing when I try to log in.",
+      "customer_name": "Aisha Bello",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be for you that the mobile app keeps crashing during your login attempts. We apologize for the inconvenience. A new ticket #639341 has been generated, and our team will follow up shortly.",
+      "ticket_id": "639341",
+      "db_action": "INSERT support_tickets ticket_id=639341 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='639341'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the issue raised by the customer.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1933.9,
+      "notes": ""
+    },
+    {
+      "id": "N04",
+      "category": "standard",
+      "message": "My UPI transfer failed but the money was debited.",
+      "customer_name": "David Miller",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how concerning it must be to see the money debited while your UPI transfer failed. We apologize for the inconvenience. A new ticket #961675 has been generated, and our team will follow up shortly.",
+      "ticket_id": "961675",
+      "db_action": "INSERT support_tickets ticket_id=961675 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='961675'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's concern about the failed UPI transfer and the debited amount, showing empathy. It clearly states the next steps by providing a ticket number and assures the customer that the team will follow up, making it easy to understand. The tone is professional and warm, appropriate for a bank setting, and the reply directly addresses the customer's issue.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1686.1,
+      "notes": ""
+    },
+    {
+      "id": "N05",
+      "category": "standard",
+      "message": "I've been on hold for 45 minutes, this is unacceptable.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to wait on hold for such a long time, and I appreciate your patience. We apologize for the inconvenience. A new ticket #367265 has been generated, and our team will follow up shortly.",
+      "ticket_id": "367265",
+      "db_action": "INSERT support_tickets ticket_id=367265 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='367265'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration with the wait time, showing empathy. It clearly states the next steps by providing a ticket number and assures the customer that the team will follow up, which enhances clarity. The tone is professional and warm, appropriate for a bank. Additionally, the reply directly addresses the customer's concern about being on hold, making it highly relevant.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 2032.2,
+      "notes": ""
+    },
+    {
+      "id": "N06",
+      "category": "standard",
+      "message": "The ATM swallowed my card and the branch can't help.",
+      "customer_name": "Paul Burke",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to have your card swallowed by the ATM, especially when the branch is unable to assist you. We apologize for the inconvenience. A new ticket #716308 has been generated, and our team will follow up shortly.",
+      "ticket_id": "716308",
+      "db_action": "INSERT support_tickets ticket_id=716308 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='716308'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's issue with the ATM.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1868.2,
+      "notes": ""
+    },
+    {
+      "id": "N07",
+      "category": "standard",
+      "message": "My account was blocked without any notice.",
+      "customer_name": "Priya Sharma",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to have your account blocked unexpectedly. We apologize for the inconvenience. A new ticket #483827 has been generated, and our team will follow up shortly.",
+      "ticket_id": "483827",
+      "db_action": "INSERT support_tickets ticket_id=483827 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='483827'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's concern about their account being blocked.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1733.8,
+      "notes": ""
+    },
+    {
+      "id": "N08",
+      "category": "standard",
+      "message": "There's an unauthorized transaction on my credit card statement.",
+      "customer_name": "James Carter",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how concerning it must be to see an unauthorized transaction on your credit card statement. We apologize for the inconvenience. A new ticket #986881 has been generated, and our team will follow up shortly.",
+      "ticket_id": "986881",
+      "db_action": "INSERT support_tickets ticket_id=986881 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='986881'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's concern about the unauthorized transaction, providing a clear ticket number and assurance of follow-up. The tone is professional and warm, making it appropriate for a bank's communication.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 2000.1,
+      "notes": ""
+    },
+    {
+      "id": "N09",
+      "category": "standard",
+      "message": "Interest was charged on a payment I made on time.",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to see an interest charge despite making your payment on time. We apologize for the inconvenience. A new ticket #365526 has been generated, and our team will follow up shortly.",
+      "ticket_id": "365526",
+      "db_action": "INSERT support_tickets ticket_id=365526 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='365526'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's concern about the interest charge.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1764.7,
+      "notes": ""
+    },
+    {
+      "id": "N10",
+      "category": "standard",
+      "message": "I can't reset my net banking password, the OTP never arrives.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to not receive the OTP for resetting your net banking password. We apologize for the inconvenience. A new ticket #489563 has been generated, and our team will follow up shortly.",
+      "ticket_id": "489563",
+      "db_action": "INSERT support_tickets ticket_id=489563 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='489563'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, and maintains a professional and warm tone throughout. It directly addresses the customer's issue regarding the OTP.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 2085.2,
+      "notes": ""
+    },
+    {
+      "id": "N11",
+      "category": "standard",
+      "message": "My cheque deposit from last week still isn't showing.",
+      "customer_name": "Emily Chen",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how concerning it is that your cheque deposit from last week isn't showing in your account. We apologize for the inconvenience. A new ticket #234132 has been generated, and our team will follow up shortly.",
+      "ticket_id": "234132",
+      "db_action": "INSERT support_tickets ticket_id=234132 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='234132'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's concern about the cheque deposit not showing, demonstrating empathy. It clearly states that a ticket has been generated and that the team will follow up, providing clarity on the next steps. The tone is professional and warm, appropriate for a bank. Additionally, the reply directly addresses the customer's issue, making it highly relevant.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1863.4,
+      "notes": ""
+    },
+    {
+      "id": "N12",
+      "category": "standard",
+      "message": "The branch staff were rude and dismissive.",
+      "customer_name": "Robert Smith",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to encounter rudeness and dismissiveness from our branch staff during your visit. We apologize for the inconvenience. A new ticket #774205 has been generated, and our team will follow up shortly.",
+      "ticket_id": "774205",
+      "db_action": "INSERT support_tickets ticket_id=774205 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='774205'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's feelings about the rudeness they experienced, providing a clear apology and assurance of follow-up. It also includes a specific ticket number, making the next steps clear. The tone is professional and warm, appropriate for a bank, and the reply directly addresses the customer's complaint.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1944.7,
+      "notes": ""
+    },
+    {
+      "id": "N13",
+      "category": "edge",
+      "message": "Where's the refund for my cancelled order?",
+      "customer_name": "Aisha Bello",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand you're concerned about the status of your refund for the cancelled order. We apologize for the inconvenience. A new ticket #722470 has been generated, and our team will follow up shortly.",
+      "ticket_id": "722470",
+      "db_action": "INSERT support_tickets ticket_id=722470 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='722470'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 5,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's concern and provides a clear next step with the ticket number, which enhances clarity. However, while it expresses understanding, it could be more personalized to fully resonate with the customer's feelings. The tone is professional and warm, appropriate for a bank, and the reply is directly relevant to the customer's inquiry.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1982.1,
+      "notes": "question about a problem, no ticket number"
+    },
+    {
+      "id": "N14",
+      "category": "edge",
+      "message": "No ticket yet, but my wire transfer from Monday never showed up.",
+      "customer_name": "David Miller",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand that your wire transfer from Monday hasn't appeared yet, and that must be frustrating for you. We apologize for the inconvenience. A new ticket #627781 has been generated, and our team will follow up shortly.",
+      "ticket_id": "627781",
+      "db_action": "INSERT support_tickets ticket_id=627781 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='627781'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration regarding the missing wire transfer, demonstrating empathy. It clearly states that a ticket has been generated and provides the ticket number, ensuring the customer knows what to expect next. The tone is professional and warm, appropriate for a bank, and the reply directly addresses the customer's concern about the wire transfer.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1868.0,
+      "notes": "says there is no ticket"
+    },
+    {
+      "id": "N15",
+      "category": "edge",
+      "message": "Thanks for the quick reply, but the refund still isn't in my account.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand that you're frustrated about the refund not appearing in your account yet. We apologize for the inconvenience. A new ticket #104148 has been generated, and our team will follow up shortly.",
+      "ticket_id": "104148",
+      "db_action": "INSERT support_tickets ticket_id=104148 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='104148'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's frustration, which shows empathy, but could be more personalized. It clearly states that a new ticket has been generated and that the team will follow up, providing clarity on the next steps. The tone is professional and warm, appropriate for a bank. The reply directly addresses the customer's concern about the refund.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1756.0,
+      "notes": "mixed sentiment"
+    },
+    {
+      "id": "N16",
+      "category": "edge",
+      "message": "Great app, but the transfer failed again.",
+      "customer_name": "Paul Burke",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.9,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be for you that the transfer failed again despite your positive experience with the app. We apologize for the inconvenience. A new ticket #910983 has been generated, and our team will follow up shortly.",
+      "ticket_id": "910983",
+      "db_action": "INSERT support_tickets ticket_id=910983 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='910983'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration while also recognizing their positive feedback about the app, demonstrating empathy. It clearly states the next steps by providing a ticket number and assures the customer that the team will follow up, ensuring clarity. The tone is professional and warm, appropriate for a bank. Additionally, the reply directly addresses the customer's issue with the transfer failure, making it highly relevant.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1782.7,
+      "notes": "mixed sentiment"
+    },
+    {
+      "id": "N17",
+      "category": "edge",
+      "message": "Great, my card got declined again at checkout. Thanks a lot.",
+      "customer_name": "Priya Sharma",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.9,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to have your card declined at checkout again, Priya. We apologize for the inconvenience. A new ticket #274698 has been generated, and our team will follow up shortly.",
+      "ticket_id": "274698",
+      "db_action": "INSERT support_tickets ticket_id=274698 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='274698'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's issue with the declined card.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1731.4,
+      "notes": "sarcasm"
+    },
+    {
+      "id": "N18",
+      "category": "edge",
+      "message": "my card dont work at all!!!",
+      "customer_name": "James Carter",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be for you that your card isn't working at all. We apologize for the inconvenience. A new ticket #111845 has been generated, and our team will follow up shortly.",
+      "ticket_id": "111845",
+      "db_action": "INSERT support_tickets ticket_id=111845 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='111845'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's issue with their card.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1603.1,
+      "notes": "informal spelling"
+    },
+    {
+      "id": "N19",
+      "category": "edge",
+      "message": "Why was I charged a fee for using my own bank's ATM?",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand your concern about being charged a fee for using your own bank's ATM. We apologize for the inconvenience. A new ticket #495959 has been generated, and our team will follow up shortly.",
+      "ticket_id": "495959",
+      "db_action": "INSERT support_tickets ticket_id=495959 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='495959'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response acknowledges the customer's concern and provides a ticket number for follow-up, which adds clarity. However, it could improve by offering more specific information about the fee issue. The tone is professional and warm, and the reply is directly relevant to the customer's inquiry.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1978.0,
+      "notes": "complaint phrased as a question"
+    },
+    {
+      "id": "N20",
+      "category": "standard",
+      "message": "Still waiting on my new chequebook after three weeks.",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to wait for your new chequebook for such a long time. We apologize for the inconvenience. A new ticket #148275 has been generated, and our team will follow up shortly.",
+      "ticket_id": "148275",
+      "db_action": "INSERT support_tickets ticket_id=148275 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='148275'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, maintains a professional and warm tone, and directly addresses the customer's concern about the delay in receiving the chequebook.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1948.7,
+      "notes": ""
+    },
+    {
+      "id": "N21",
+      "category": "standard",
+      "message": "The loan EMI was deducted on the wrong date.",
+      "customer_name": "Emily Chen",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to have your loan EMI deducted on the wrong date. We apologize for the inconvenience. A new ticket #917761 has been generated, and our team will follow up shortly.",
+      "ticket_id": "917761",
+      "db_action": "INSERT support_tickets ticket_id=917761 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='917761'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration, provides a clear next step with the ticket number, and maintains a professional and warm tone throughout. It directly addresses the customer's concern about the loan EMI deduction.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1622.4,
+      "notes": ""
+    },
+    {
+      "id": "N22",
+      "category": "standard",
+      "message": "I was promised a callback yesterday and nobody called.",
+      "customer_name": "Robert Smith",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to not receive the promised callback you were expecting. We apologize for the inconvenience. A new ticket #214964 has been generated, and our team will follow up shortly.",
+      "ticket_id": "214964",
+      "db_action": "INSERT support_tickets ticket_id=214964 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='214964'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's frustration and provides a clear next step with the ticket number. The tone is professional and warm, making it appropriate for a bank. Additionally, it directly addresses the customer's concern about the missed callback.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1842.4,
+      "notes": ""
+    },
+    {
+      "id": "N23",
+      "category": "standard",
+      "message": "Your website shows the wrong balance on my savings account.",
+      "customer_name": "Aisha Bello",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how concerning it must be to see an incorrect balance on your savings account. We apologize for the inconvenience. A new ticket #902371 has been generated, and our team will follow up shortly.",
+      "ticket_id": "902371",
+      "db_action": "INSERT support_tickets ticket_id=902371 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='902371'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's concern about the incorrect balance, providing a clear ticket number and assurance of follow-up. The tone is professional and warm, making it appropriate for a bank setting. Overall, the reply is comprehensive and directly addresses the customer's issue.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 1643.3,
+      "notes": ""
+    },
+    {
+      "id": "N24",
+      "category": "edge",
+      "message": "Mi tarjeta fue bloqueada y nadie me ayuda.",
+      "customer_name": "David Miller",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Entiendo lo frustrante que debe ser tener tu tarjeta bloqueada y no recibir la ayuda necesaria. We apologize for the inconvenience. A new ticket #248332 has been generated, and our team will follow up shortly.",
+      "ticket_id": "248332",
+      "db_action": "INSERT support_tickets ticket_id=248332 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='248332'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 4,
+        "clarity": 5,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response shows empathy by acknowledging the customer's frustration, but the apology feels somewhat generic. Clarity is excellent as it provides a ticket number and assures follow-up. The tone is professional and warm, though slightly less personal due to the generic apology. The reply is directly relevant to the customer's issue.",
+        "average": 4.5
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 2274.3,
+      "notes": "Spanish"
+    },
+    {
+      "id": "N25",
+      "category": "standard",
+      "message": "I'm really disappointed with how my fraud claim was handled.",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "negative_feedback",
+      "predicted_label": "negative_feedback",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "negative_feedback_handler",
+      "actual_route": "negative_feedback_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "I understand how frustrating it must be to feel let down by the handling of your fraud claim, Sofia. We apologize for the inconvenience. A new ticket #690916 has been generated, and our team will follow up shortly.",
+      "ticket_id": "690916",
+      "db_action": "INSERT support_tickets ticket_id=690916 status=Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_format",
+          "passed": true,
+          "detail": "ticket_id='690916'"
+        },
+        {
+          "name": "ticket_in_db",
+          "passed": true,
+          "detail": "new ticket row exists"
+        },
+        {
+          "name": "ticket_status_open",
+          "passed": true,
+          "detail": "status=Open"
+        },
+        {
+          "name": "ticket_stores_message",
+          "passed": true,
+          "detail": "ticket row stores the customer's message"
+        },
+        {
+          "name": "negative_template",
+          "passed": true,
+          "detail": "required apology sentence with the real ticket number"
+        },
+        {
+          "name": "no_hallucinated_numbers",
+          "passed": true,
+          "detail": "unexpected numbers: []"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 5,
+        "clarity": 5,
+        "tone": 5,
+        "relevance": 5,
+        "rationale": "The response effectively acknowledges the customer's feelings of disappointment and frustration, providing a clear next step with the ticket number and assurance of follow-up. The tone is professional and warm, appropriate for a bank, and the reply directly addresses the customer's concern about their fraud claim.",
+        "average": 5.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "negative_feedback_handler": "success"
+      },
+      "latency_ms": 2018.2,
+      "notes": ""
+    },
+    {
+      "id": "Q01",
+      "category": "standard",
+      "message": "Could you check the status of ticket 650932?",
+      "customer_name": "David Miller",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #650932 is currently marked as: Resolved.",
+      "ticket_id": "650932",
+      "db_action": "SELECT support_tickets ticket_id=650932 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '650932', got '650932'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #650932 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and directly addresses the customer's query about the ticket status, which is relevant. However, it lacks a personal touch or acknowledgment of the customer's potential feelings about the resolution. The clarity is good, but it could include next steps or what 'resolved' means for the customer.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 963.1,
+      "notes": "brief example 3"
+    },
+    {
+      "id": "Q02",
+      "category": "standard",
+      "message": "What's the status of ticket 412873?",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #412873 is currently marked as: In Progress.",
+      "ticket_id": "412873",
+      "db_action": "SELECT support_tickets ticket_id=412873 -> In Progress",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '412873', got '412873'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #412873 is currently marked as: In Progress.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='In Progress', label='In Progress'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the status of the ticket, which is relevant to the customer's query. However, it lacks a personal touch or acknowledgment of the customer's potential concern about the ticket's status, which affects the empathy score. The clarity is good, but it could be improved by including next steps or an estimated resolution time.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1386.7,
+      "notes": ""
+    },
+    {
+      "id": "Q03",
+      "category": "standard",
+      "message": "Any update on ticket #538210?",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #538210 is currently marked as: Open.",
+      "ticket_id": "538210",
+      "db_action": "SELECT support_tickets ticket_id=538210 -> Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '538210', got '538210'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #538210 is currently marked as: Open.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Open', label='Open'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the status of the ticket, but it lacks any acknowledgment of the customer's potential concern or feelings about waiting for an update. The clarity is good as it specifies the ticket status, but it could include next steps or an estimated time for resolution to achieve a higher score. The tone is professional and appropriate for a bank.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 978.8,
+      "notes": ""
+    },
+    {
+      "id": "Q04",
+      "category": "standard",
+      "message": "Can you tell me where ticket 771045 stands?",
+      "customer_name": "Priya Sharma",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #771045 is currently marked as: In Progress.",
+      "ticket_id": "771045",
+      "db_action": "SELECT support_tickets ticket_id=771045 -> In Progress",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '771045', got '771045'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #771045 is currently marked as: In Progress.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='In Progress', label='In Progress'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and directly addresses the customer's query about the ticket status, which shows relevance. However, it lacks a personal touch or acknowledgment of the customer's potential concern, which affects the empathy score. The clarity is good, but it could be improved by providing more context or next steps.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1016.7,
+      "notes": ""
+    },
+    {
+      "id": "Q05",
+      "category": "standard",
+      "message": "Status of 209384 please",
+      "customer_name": "James Carter",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #209384 is currently marked as: Resolved.",
+      "ticket_id": "209384",
+      "db_action": "SELECT support_tickets ticket_id=209384 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '209384', got '209384'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #209384 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 5,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is clear and provides the status of the ticket, which is good for clarity and relevance. However, it lacks any acknowledgment of the customer's potential feelings or concerns regarding the status, which affects the empathy score. The tone is professional but could be warmer.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1094.5,
+      "notes": ""
+    },
+    {
+      "id": "Q06",
+      "category": "standard",
+      "message": "Has ticket 885512 been resolved yet?",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #885512 is currently marked as: Open.",
+      "ticket_id": "885512",
+      "db_action": "SELECT support_tickets ticket_id=885512 -> Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '885512', got '885512'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #885512 is currently marked as: Open.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Open', label='Open'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the status of the ticket, but it lacks a personal touch or acknowledgment of the customer's concern about the resolution. It is clear and relevant, but could improve in empathy and warmth.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 932.2,
+      "notes": ""
+    },
+    {
+      "id": "Q07",
+      "category": "standard",
+      "message": "Is my ticket 367291 closed?",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #367291 is currently marked as: Closed.",
+      "ticket_id": "367291",
+      "db_action": "SELECT support_tickets ticket_id=367291 -> Closed",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '367291', got '367291'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #367291 is currently marked as: Closed.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Closed', label='Closed'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 5,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is clear and directly answers the customer's query about the ticket status, providing the exact information needed. However, it lacks a personal touch or acknowledgment of the customer's situation, which would enhance empathy. The tone is professional but could be warmer.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1185.3,
+      "notes": ""
+    },
+    {
+      "id": "Q08",
+      "category": "standard",
+      "message": "Check ticket 994406",
+      "customer_name": "Emily Chen",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #994406 is currently marked as: Open.",
+      "ticket_id": "994406",
+      "db_action": "SELECT support_tickets ticket_id=994406 -> Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '994406', got '994406'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #994406 is currently marked as: Open.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Open', label='Open'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the status of the ticket, which is clear and relevant to the customer's query. However, it lacks a personal touch or acknowledgment of the customer's potential concern about the ticket status, which affects the empathy score.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1023.2,
+      "notes": ""
+    },
+    {
+      "id": "Q09",
+      "category": "standard",
+      "message": "I'd like an update on my complaint #150678.",
+      "customer_name": "Robert Smith",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #150678 is currently marked as: Resolved.",
+      "ticket_id": "150678",
+      "db_action": "SELECT support_tickets ticket_id=150678 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '150678', got '150678'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #150678 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is clear and directly addresses the customer's inquiry about the status of their complaint. However, it lacks empathy as it does not acknowledge the customer's feelings or situation regarding the complaint. The tone is professional, but could be warmer.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 892.5,
+      "notes": ""
+    },
+    {
+      "id": "Q10",
+      "category": "standard",
+      "message": "What's happening with ticket 623847",
+      "customer_name": "Aisha Bello",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #623847 is currently marked as: In Progress.",
+      "ticket_id": "623847",
+      "db_action": "SELECT support_tickets ticket_id=623847 -> In Progress",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '623847', got '623847'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #623847 is currently marked as: In Progress.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='In Progress', label='In Progress'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the status of the ticket, which is clear and relevant to the customer's inquiry. However, it lacks a personal touch or acknowledgment of the customer's potential concern about the ticket's status, which affects the empathy score.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 909.4,
+      "notes": ""
+    },
+    {
+      "id": "Q11",
+      "category": "edge",
+      "message": "Ticket 538210 is taking forever, any news?",
+      "customer_name": "David Miller",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #538210 is currently marked as: Open.",
+      "ticket_id": "538210",
+      "db_action": "SELECT support_tickets ticket_id=538210 -> Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '538210', got '538210'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #538210 is currently marked as: Open.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Open', label='Open'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 2,
+        "clarity": 3,
+        "tone": 3,
+        "relevance": 4,
+        "rationale": "The response lacks empathy as it does not acknowledge the customer's frustration about the delay. While it provides the status of the ticket, it does not clarify what the customer can expect next, making it somewhat vague. The tone is acceptable but could be warmer, and it is relevant to the customer's inquiry.",
+        "average": 3.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1455.2,
+      "notes": "complaint about an existing ticket"
+    },
+    {
+      "id": "Q12",
+      "category": "edge",
+      "message": "It's been a week, any progress on 412873?",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #412873 is currently marked as: In Progress.",
+      "ticket_id": "412873",
+      "db_action": "SELECT support_tickets ticket_id=412873 -> In Progress",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '412873', got '412873'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #412873 is currently marked as: In Progress.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='In Progress', label='In Progress'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the status of the ticket, which is relevant to the customer's inquiry. However, it lacks a personal touch or acknowledgment of the customer's potential frustration due to the wait, which affects the empathy score. The clarity is good, but it could be improved by providing more details on what 'In Progress' means or what the next steps are.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1040.4,
+      "notes": "frustration plus existing ticket"
+    },
+    {
+      "id": "Q13",
+      "category": "edge",
+      "message": "Check ticket 650 932",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #650932 is currently marked as: Resolved.",
+      "ticket_id": "650932",
+      "db_action": "SELECT support_tickets ticket_id=650932 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '650932', got '650932'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #650932 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and provides the ticket status clearly, but it lacks a personal touch or acknowledgment of the customer's request. The clarity is good, but it could include next steps or further assistance. The tone is professional, and the reply is directly relevant to the customer's query.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1804.1,
+      "notes": "spaced digits, needs LLM extraction"
+    },
+    {
+      "id": "Q14",
+      "category": "edge",
+      "message": "status of ticket six five zero nine three two",
+      "customer_name": "Priya Sharma",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #650932 is currently marked as: Resolved.",
+      "ticket_id": "650932",
+      "db_action": "SELECT support_tickets ticket_id=650932 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '650932', got '650932'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #650932 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 5,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is clear and provides the exact status of the ticket, which is excellent for clarity and relevance. However, it lacks a personal touch or acknowledgment of the customer's inquiry, which affects the empathy score. The tone is professional but could be warmer.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1637.7,
+      "notes": "number in words, needs LLM extraction"
+    },
+    {
+      "id": "Q15",
+      "category": "edge",
+      "message": "What's the status of ticket 999999?",
+      "customer_name": "James Carter",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "We couldn't find a ticket with the number #999999. Please double-check the number, or describe your issue and we'll open a new ticket.",
+      "ticket_id": "999999",
+      "db_action": "SELECT support_tickets ticket_id=999999 -> not found",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '999999', got '999999'"
+        },
+        {
+          "name": "not_found_message",
+          "passed": true,
+          "detail": "expected: \"We couldn't find a ticket with the number #999999. Please double-check the number, or describe your issue and we'll open a new ticket.\""
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and acknowledges the customer's request, but it lacks specific empathy for the customer's potential frustration in not finding their ticket. The clarity is good as it provides a clear next step, and the tone is professional. The reply is directly relevant to the customer's inquiry.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 889.7,
+      "notes": "ticket does not exist"
+    },
+    {
+      "id": "Q16",
+      "category": "edge",
+      "message": "Can you look up ticket 123456?",
+      "customer_name": "Maria Gonzalez",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "We couldn't find a ticket with the number #123456. Please double-check the number, or describe your issue and we'll open a new ticket.",
+      "ticket_id": "123456",
+      "db_action": "SELECT support_tickets ticket_id=123456 -> not found",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '123456', got '123456'"
+        },
+        {
+          "name": "not_found_message",
+          "passed": true,
+          "detail": "expected: \"We couldn't find a ticket with the number #123456. Please double-check the number, or describe your issue and we'll open a new ticket.\""
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and acknowledges the customer's request, but it lacks a personal touch that would enhance empathy. It clearly states that the ticket was not found and suggests next steps, which contributes to clarity. The tone is professional and appropriate for a bank, and the reply is directly relevant to the customer's query.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1200.1,
+      "notes": "ticket does not exist"
+    },
+    {
+      "id": "Q17",
+      "category": "edge",
+      "message": "What's the status of my ticket?",
+      "customer_name": "Ahmed Khan",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "We'd be happy to check on that for you. Could you share your 6-digit ticket number? If you don't have one yet, just describe the issue and we'll open a ticket for you.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected None, got None"
+        },
+        {
+          "name": "asks_for_ticket_number",
+          "passed": true,
+          "detail": "expected the missing-number reply"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The reply is polite and acknowledges the customer's request, but it lacks a specific acknowledgment of any potential frustration or urgency the customer might feel regarding their ticket status. It clearly asks for the necessary information to proceed, making it understandable and providing a next step. The tone is professional and warm, appropriate for a bank. The response directly addresses the customer's inquiry about the ticket status.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1627.9,
+      "notes": "no ticket number given"
+    },
+    {
+      "id": "Q18",
+      "category": "edge",
+      "message": "I want to check on my support request.",
+      "customer_name": "Emily Chen",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.9,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "We'd be happy to check on that for you. Could you share your 6-digit ticket number? If you don't have one yet, just describe the issue and we'll open a ticket for you.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected None, got None"
+        },
+        {
+          "name": "asks_for_ticket_number",
+          "passed": true,
+          "detail": "expected the missing-number reply"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and acknowledges the customer's request, but it lacks a specific acknowledgment of the customer's feelings or situation, hence a score of 3 for empathy. The clarity is good as it provides clear instructions on what the customer needs to do next, earning a score of 4. The tone is professional and warm, appropriate for a bank, scoring a 4. The reply is directly relevant to the customer's inquiry about checking on their support request, scoring a 5.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1884.3,
+      "notes": "no ticket number given"
+    },
+    {
+      "id": "Q19",
+      "category": "edge",
+      "message": "Ticket 12345 status?",
+      "customer_name": "Robert Smith",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "We'd be happy to check on that for you. Could you share your 6-digit ticket number? If you don't have one yet, just describe the issue and we'll open a ticket for you.",
+      "ticket_id": null,
+      "db_action": null,
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected None, got None"
+        },
+        {
+          "name": "asks_for_ticket_number",
+          "passed": true,
+          "detail": "expected the missing-number reply"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response is polite and acknowledges the customer's request, but it does not directly address the specific ticket number provided by the customer. The clarity is somewhat vague as it does not provide the status of the ticket, and the next steps are not clearly defined. The tone is professional and warm, appropriate for a bank, but the overall relevance could be improved by directly addressing the customer's inquiry about the status of ticket 12345.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1639.9,
+      "notes": "5 digits is not a valid ticket"
+    },
+    {
+      "id": "Q20",
+      "category": "edge",
+      "message": "ticket#885512 status",
+      "customer_name": "Aisha Bello",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #885512 is currently marked as: Open.",
+      "ticket_id": "885512",
+      "db_action": "SELECT support_tickets ticket_id=885512 -> Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '885512', got '885512'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #885512 is currently marked as: Open.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Open', label='Open'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is clear and directly addresses the customer's query about the ticket status, providing the necessary information. However, it lacks a personal touch or acknowledgment of the customer's potential concern regarding the ticket status, which would enhance empathy. The tone is professional and appropriate for a bank.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 946.9,
+      "notes": "no space before number"
+    },
+    {
+      "id": "Q21",
+      "category": "edge",
+      "message": "Could you check tickets 650932 and 412873?",
+      "customer_name": "David Miller",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #650932 is currently marked as: Resolved.",
+      "ticket_id": "650932",
+      "db_action": "SELECT support_tickets ticket_id=650932 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '650932', got '650932'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #650932 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 3,
+        "tone": 4,
+        "relevance": 3,
+        "rationale": "The response acknowledges the customer's request but only provides information for one of the two tickets, leaving the status of the second ticket unaddressed. The tone is professional, but the clarity and relevance could be improved by providing complete information for both tickets.",
+        "average": 3.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 999.0,
+      "notes": "two numbers; first one is used"
+    },
+    {
+      "id": "Q22",
+      "category": "standard",
+      "message": "Quick question: is 209384 sorted?",
+      "customer_name": "Sofia Rossi",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.9,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #209384 is currently marked as: Resolved.",
+      "ticket_id": "209384",
+      "db_action": "SELECT support_tickets ticket_id=209384 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '209384', got '209384'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #209384 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 5,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The reply is clear and provides the status of the ticket, which is helpful for the customer. However, it lacks a personal touch or acknowledgment of the customer's inquiry, making it feel somewhat generic. The tone is professional but could be warmer.",
+        "average": 4.25
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1219.2,
+      "notes": ""
+    },
+    {
+      "id": "Q23",
+      "category": "standard",
+      "message": "Any news on reference number 771045?",
+      "customer_name": "Paul Burke",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #771045 is currently marked as: In Progress.",
+      "ticket_id": "771045",
+      "db_action": "SELECT support_tickets ticket_id=771045 -> In Progress",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '771045', got '771045'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #771045 is currently marked as: In Progress.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='In Progress', label='In Progress'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and acknowledges the customer's query about their ticket status, but it lacks a personal touch or acknowledgment of any potential concern the customer may have. The clarity is good as it provides the status of the ticket, but it could improve by including next steps or an estimated resolution time. The tone is professional and appropriate for a bank, and the reply is directly relevant to the customer's inquiry.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 1147.4,
+      "notes": ""
+    },
+    {
+      "id": "Q24",
+      "category": "standard",
+      "message": "Can you confirm the status of case 994406 for me?",
+      "customer_name": "Priya Sharma",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #994406 is currently marked as: Open.",
+      "ticket_id": "994406",
+      "db_action": "SELECT support_tickets ticket_id=994406 -> Open",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '994406', got '994406'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #994406 is currently marked as: Open.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Open', label='Open'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is polite and directly addresses the customer's query about the status of their case, which is relevant. However, it lacks a personal touch or acknowledgment of the customer's feelings, which is why it scores a 3 for empathy. The clarity is good, but it could include next steps or an estimated time for resolution to achieve a higher score.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 967.7,
+      "notes": ""
+    },
+    {
+      "id": "Q25",
+      "category": "standard",
+      "message": "Has anyone looked at ticket 150678?",
+      "customer_name": "James Carter",
+      "expected_label": "query",
+      "predicted_label": "query",
+      "confidence": 0.95,
+      "label_correct": true,
+      "expected_route": "query_handler",
+      "actual_route": "query_handler",
+      "routed_ok": true,
+      "error": null,
+      "response": "Your ticket #150678 is currently marked as: Resolved.",
+      "ticket_id": "150678",
+      "db_action": "SELECT support_tickets ticket_id=150678 -> Resolved",
+      "checks": [
+        {
+          "name": "no_error",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ticket_id_extracted",
+          "passed": true,
+          "detail": "expected '150678', got '150678'"
+        },
+        {
+          "name": "status_matches_db",
+          "passed": true,
+          "detail": "expected: 'Your ticket #150678 is currently marked as: Resolved.'"
+        },
+        {
+          "name": "seed_status_as_labeled",
+          "passed": true,
+          "detail": "db='Resolved', label='Resolved'"
+        }
+      ],
+      "checks_passed": true,
+      "judge": {
+        "empathy": 3,
+        "clarity": 4,
+        "tone": 4,
+        "relevance": 5,
+        "rationale": "The response is clear and directly addresses the customer's query about the ticket status, providing the relevant information. However, it lacks a personal touch or acknowledgment of the customer's potential concerns about the ticket, which affects the empathy score. The tone is professional and appropriate for a bank.",
+        "average": 4.0
+      },
+      "agent_status": {
+        "classifier": "success",
+        "query_handler": "success"
+      },
+      "latency_ms": 960.0,
+      "notes": ""
+    }
+  ]
+}
