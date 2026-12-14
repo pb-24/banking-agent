@@ -112,7 +112,7 @@ def build_graph(classifier_llm, response_llm, db_path: Optional[str] = None):
     )
     query = _handler_node(
         "query_handler",
-        lambda s: handle_query(s["message"], classifier_llm, db_path=db_path),
+        lambda s: handle_query(s["message"], classifier_llm, db_path=db_path, response_llm=response_llm),
     )
 
     def log(state: AgentState) -> dict:

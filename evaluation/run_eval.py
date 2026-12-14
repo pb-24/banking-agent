@@ -6,6 +6,9 @@ Usage (from the project root):
   python -m evaluation.run_eval --mock             # offline pipeline check (mock LLM)
   python -m evaluation.run_eval --ids P17,N13,Q13  # run selected cases only
   python -m evaluation.run_eval --fail-under 0.9   # exit 1 if routing success < 90%
+  python -m evaluation.run_eval --category hard    # only one category (standard, edge, hard)
+  python -m evaluation.run_eval --compare evaluation/results/baseline_gpt-4o-mini.json
+                                                   # print before/after deltas on the shared cases
 
 Each run uses a fresh, seeded temporary database, so it never touches
 data/support.db and results are repeatable. Results are written to
@@ -36,11 +39,15 @@ LABELS = list(ROUTES.keys())
 HANDLERS = set(ROUTES.values())
 
 
-def load_cases(path: Path = CASES_PATH, ids: Optional[list[str]] = None) -> list[dict]:
+def load_cases(path: Path = CASES_PATH, ids: Optional[list[str]] = None,
+               categories: Optional[list[str]] = None) -> list[dict]:
     cases = json.loads(Path(path).read_text())["cases"]
     if ids:
         wanted = set(ids)
         cases = [c for c in cases if c["id"] in wanted]
+    if categories:
+        cats = set(categories)
+        cases = [c for c in cases if c.get("category", "standard") in cats]
     return cases
 
 
@@ -258,17 +265,72 @@ def print_summary(report: dict) -> None:
     print()
 
 
+def _headline(summary: dict) -> dict:
+    """Flatten the metrics worth comparing between runs."""
+    out = {
+        "classification accuracy": summary["classification"]["accuracy"],
+        "routing success rate": summary["routing_success_rate"],
+        "all checks passed": summary["response_checks"]["all_checks_pass_rate"],
+    }
+    judge = summary.get("judge")
+    if judge:
+        for dim, v in judge["overall"].items():
+            out[f"judge {dim}"] = v
+        for label, dims in judge["by_label"].items():
+            out[f"judge empathy ({label})"] = dims["empathy"]
+            out[f"judge average ({label})"] = dims["average"]
+    return out
+
+
+def compare_reports(current: dict, baseline: dict) -> list[dict]:
+    """Compare on the cases both runs share, so new cases don't skew the deltas."""
+    shared = {r["id"] for r in baseline["cases"]}
+    current_rows = [r for r in current["cases"] if r["id"] in shared]
+    base_rows = [r for r in baseline["cases"] if r["id"] in {r["id"] for r in current_rows}]
+    if not current_rows:
+        return []
+    now, before = _headline(summarize(current_rows)), _headline(summarize(base_rows))
+    return [
+        {"metric": k, "baseline": before.get(k), "current": now[k],
+         "delta": round(now[k] - before[k], 4) if before.get(k) is not None else None,
+         "shared_cases": len(current_rows)}
+        for k in now
+    ]
+
+
+def print_comparison(rows: list[dict], baseline_path: str) -> None:
+    if not rows:
+        print("No cases in common with the baseline; nothing to compare.")
+        return
+    print(f"Comparison with {baseline_path} on {rows[0]['shared_cases']} shared cases")
+    print(f"  {'metric':<38}{'baseline':>10}{'current':>10}{'delta':>10}")
+    for r in rows:
+        b = "-" if r["baseline"] is None else f"{r['baseline']:.3g}" if r["baseline"] > 1 else f"{r['baseline']:.1%}"
+        c = f"{r['current']:.3g}" if r["current"] > 1 else f"{r['current']:.1%}"
+        if r["delta"] is None:
+            d = "-"
+        elif r["current"] > 1 or (r["baseline"] or 0) > 1:
+            d = f"{r['delta']:+.2f}"
+        else:
+            d = f"{r['delta']:+.1%}"
+        print(f"  {r['metric']:<38}{b:>10}{c:>10}{d:>10}")
+    print()
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     p = argparse.ArgumentParser(description="Evaluate the banking support multi-agent system")
     p.add_argument("--mock", action="store_true", help="use the keyword MockLLM (offline)")
     p.add_argument("--no-judge", action="store_true", help="skip LLM-as-judge scoring")
     p.add_argument("--ids", help="comma-separated case ids to run, e.g. P17,N13")
+    p.add_argument("--category", help="comma-separated categories to run: standard, edge, hard")
+    p.add_argument("--compare", help="path to an earlier report JSON to compare against")
     p.add_argument("--limit", type=int, help="run only the first N cases")
     p.add_argument("--fail-under", type=float, help="exit 1 if routing success rate is below this (0-1)")
     p.add_argument("--no-save", action="store_true", help="don't write result files")
     args = p.parse_args(argv)
 
-    cases = load_cases(ids=args.ids.split(",") if args.ids else None)
+    cases = load_cases(ids=args.ids.split(",") if args.ids else None,
+                       categories=args.category.split(",") if args.category else None)
     if args.limit:
         cases = cases[: args.limit]
     if not cases:
@@ -282,6 +344,10 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     report = run_evaluation(cases, use_mock=args.mock, use_judge=not args.no_judge, progress=progress)
     print_summary(report)
+    if args.compare:
+        baseline = json.loads(Path(args.compare).read_text())
+        report["comparison"] = {"baseline": args.compare, "rows": compare_reports(report, baseline)}
+        print_comparison(report["comparison"]["rows"], args.compare)
 
     if not args.no_save:
         paths = save_report(report)

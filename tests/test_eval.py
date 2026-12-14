@@ -81,3 +81,42 @@ def test_run_evaluation_mock_end_to_end(tmp_path):
     assert (tmp_path / "latest.json").exists()
     with open(paths["csv"]) as csv_file:
         assert csv_file.read().count("\n") == 6  # header + 5 rows
+
+
+# ---------------------------------------------------------------- v2: hard cases + comparison
+
+from evaluation.run_eval import compare_reports  # noqa: E402
+
+
+def test_hard_category_present_and_filterable():
+    hard = load_cases(categories=["hard"])
+    assert len(hard) >= 20
+    assert {c["expected_label"] for c in hard} == set(LABELS)
+    assert all(c["category"] == "hard" for c in hard)
+
+
+def test_baseline_ids_unchanged():
+    """v1 case ids must keep their meaning so the baseline comparison stays valid."""
+    v1 = [c for c in load_cases() if c["category"] in ("standard", "edge")]
+    assert len(v1) == 75
+    assert {c["id"][0] for c in v1} == {"P", "N", "Q"}
+
+
+def test_compare_reports_uses_shared_cases_only():
+    cases = load_cases(ids=["P01", "Q01"])
+    current = run_evaluation(cases, use_mock=True, use_judge=False)
+    baseline = run_evaluation(cases[:1], use_mock=True, use_judge=False)
+    rows = compare_reports(current, baseline)
+    assert rows and all(r["shared_cases"] == 1 for r in rows)
+    assert next(r for r in rows if r["metric"] == "routing success rate")["delta"] == 0.0
+
+
+def test_status_check_allows_followup_but_not_changes(db_path):
+    case = {"message": "Check ticket 650932", "customer_name": "A", "expected_label": "query",
+            "expected_outcome": "found", "expected_ticket_id": "650932", "expected_status": "Resolved"}
+    with_followup = {"response": "Your ticket #650932 is currently marked as: Resolved. Glad it's sorted!",
+                     "ticket_id": "650932", "error": None}
+    wrong_status = {"response": "Your ticket #650932 is currently marked as: Open.",
+                    "ticket_id": "650932", "error": None}
+    assert all(c["passed"] for c in run_checks(case, with_followup, db_path))
+    assert not all(c["passed"] for c in run_checks(case, wrong_status, db_path))

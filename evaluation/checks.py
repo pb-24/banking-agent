@@ -58,7 +58,12 @@ def _query_checks(case: dict, result: dict, db_path: str) -> list[dict]:
         ticket = database.get_ticket(expected_tid, db_path)
         db_status = ticket["status"] if ticket else None
         expected = STATUS_TEMPLATE.format(ticket_id=expected_tid, status=db_status)
-        checks.append(_check("status_matches_db", response == expected, f"expected: {expected!r}"))
+        # The required status sentence must come first, unchanged; an optional
+        # empathy follow-up sentence may come after it.
+        checks.append(_check("status_matches_db", response.startswith(expected),
+                             f"expected to start with: {expected!r}"))
+        others = [n for n in SIX_DIGITS.findall(response) if n != expected_tid]
+        checks.append(_check("no_hallucinated_numbers", not others, f"unexpected numbers: {others}"))
         checks.append(_check("seed_status_as_labeled", db_status == case.get("expected_status"),
                              f"db={db_status!r}, label={case.get('expected_status')!r}"))
     elif outcome == "not_found":
