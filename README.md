@@ -27,7 +27,8 @@ START -> classify --(positive_feedback)--> positive_feedback_handler --\
 - **The ticket is created before the LLM call**, so an API failure never loses a complaint.
 - **Required wording first, empathy second.** Status replies keep the brief's exact sentence
   first; an optional LLM follow-up line (no numbers, no other status names) is appended.
-  This raised the judge's empathy score without breaking format compliance.
+  The goal is a higher judge empathy score without breaking format compliance
+  (compare against the baseline with `--compare`).
 - **Prompt-injection resistance.** Every prompt treats the customer's message as data, and
   the system has no code path that lets a message change a ticket's status.
 
