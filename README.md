@@ -71,7 +71,7 @@ agents/query.py      Query Handler
 graph.py             LangGraph state, nodes, routing, SupportAgent wrapper
 main.py              CLI demo
 notebooks/           single-file submission notebook (generated)
-scripts/             build_notebook.py
+scripts/             build_notebook.py, take_screenshots.py
 app.py               Streamlit dashboard (Phases 6–7)
 .streamlit/         UI theme; usage stats disabled
 tests/               DB, extraction, routing, guardrail, failure and evaluation tests
@@ -159,6 +159,16 @@ It is generated from the source files, so rebuild it after any code change:
 
 ```bash
 python scripts/build_notebook.py
+```
+
+## Screenshots
+
+`scripts/take_screenshots.py` drives the dashboard with Playwright (fresh demo database, your
+`.env` key) and saves 10 numbered PNGs to `docs/screenshots/`:
+
+```bash
+pip install playwright && python -m playwright install chromium
+python scripts/take_screenshots.py
 ```
 
 ## Known limitations

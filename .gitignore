@@ -236,3 +236,4 @@ evaluation/results/eval_*
 capstone_build/
 notebooks/capstone_build/
 notebooks/.ipynb_checkpoints/
+data/screenshots.db
