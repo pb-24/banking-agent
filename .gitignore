@@ -231,3 +231,9 @@ __marimo__/
 
 # Evaluation runs: keep latest.json, ignore timestamped history
 evaluation/results/eval_*
+
+# Notebook build output
+capstone_build/
+notebooks/capstone_build/
+notebooks/.ipynb_checkpoints/
+data/screenshots.db

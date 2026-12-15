@@ -70,6 +70,8 @@ agents/feedback.py   Positive / Negative Feedback Handler
 agents/query.py      Query Handler
 graph.py             LangGraph state, nodes, routing, SupportAgent wrapper
 main.py              CLI demo
+notebooks/           single-file submission notebook (generated)
+scripts/             build_notebook.py, take_screenshots.py
 app.py               Streamlit dashboard (Phases 6–7)
 .streamlit/         UI theme; usage stats disabled
 tests/               DB, extraction, routing, guardrail, failure and evaluation tests
@@ -147,6 +149,27 @@ same as the CLI.
 **Feedback loop:** 👎 ratings are stored in a `response_feedback` table linked to the logged
 run. The Logs tab lists them and exports them as JSON for review; confirmed cases are added
 to `evaluation/test_cases.json`, so the next evaluation run checks the fix.
+
+## Submission notebook
+
+`notebooks/banking_support_agent.ipynb` is a single, self-contained notebook for the course
+submission. It writes every module into `./capstone_build/` with `%%writefile`, runs the brief's
+examples, harder cases, the logs view and the full evaluation, and writes `app.py` for the dashboard.
+It is generated from the source files, so rebuild it after any code change:
+
+```bash
+python scripts/build_notebook.py
+```
+
+## Screenshots
+
+`scripts/take_screenshots.py` drives the dashboard with Playwright (fresh demo database, your
+`.env` key) and saves 10 numbered PNGs to `docs/screenshots/`:
+
+```bash
+pip install playwright && python -m playwright install chromium
+python scripts/take_screenshots.py
+```
 
 ## Known limitations
 - Each message is handled independently (no conversation memory).
